@@ -1,4 +1,3 @@
-
 services:
   db:
     image: postgres:18
@@ -16,7 +15,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-
   ingestion:
     build: .
     env_file:
@@ -27,6 +25,21 @@ services:
     volumes:
       - ./data/inbox:/app/data/inbox:ro
       - ./data/reference:/app/data/reference:ro
-
+  dashboard:
+    profiles:
+      - interface
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./data/inbox:/app/data/inbox:rw
+      - ./data/reference:/app/data/reference:ro
 volumes:
   postgres_data:
