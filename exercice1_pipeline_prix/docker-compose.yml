@@ -1,3 +1,4 @@
+
 services:
   db:
     image: postgres:18
@@ -7,6 +8,7 @@ services:
       - postgres_data:/var/lib/postgresql
       - ./sql/01_schemas.sql:/docker-entrypoint-initdb.d/01_schemas.sql:ro
       - ./sql/02_tables.sql:/docker-entrypoint-initdb.d/02_tables.sql:ro
+      - ./sql/03_views.sql:/docker-entrypoint-initdb.d/03_views.sql:ro
     healthcheck:
       test:
         - CMD-SHELL
