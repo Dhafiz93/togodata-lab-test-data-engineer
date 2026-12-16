@@ -1,3 +1,4 @@
+
 import re
 import unicodedata
 
@@ -36,8 +37,11 @@ PRODUCT_ALIASES = {
     "haricot (niebe)": "Haricot (niébé)",
     "niebe": "Haricot (niébé)",
     "gari": "Gari",
+    "gari blanc": "Gari",
     "igname": "Igname",
+    "ignames": "Igname",
     "huile de palme": "Huile de palme",
+    "huile palme": "Huile de palme",
     "tomate": "Tomate fraîche",
     "tomate fraiche": "Tomate fraîche",
 }
