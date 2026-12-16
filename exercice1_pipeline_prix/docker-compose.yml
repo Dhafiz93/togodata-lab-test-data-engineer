@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:18
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./sql/01_schemas.sql:/docker-entrypoint-initdb.d/01_schemas.sql:ro
+      - ./sql/02_tables.sql:/docker-entrypoint-initdb.d/02_tables.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ingestion:
+    build: .
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./data/inbox:/app/data/inbox:ro
+      - ./data/reference:/app/data/reference:ro
+
+volumes:
+  postgres_data:
