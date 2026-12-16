@@ -1,0 +1,37 @@
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Environnements virtuels Python
+venv/
+.venv/
+env/
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Cache des tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Journaux
+*.log
+
+# Configuration locale des éditeurs
+.vscode/
+.idea/
+
+# Fichiers temporaires
+*.tmp
+*.bak
+
+# Fichiers système
+.DS_Store
+Thumbs.db
