@@ -20,5 +20,20 @@ services:
 
     restart: unless-stopped
 
+  app:
+    build: .
+
+    env_file:
+      - .env
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    profiles:
+      - tools
+
+    command: ["python", "src/database.py"]
+
 volumes:
   postgres_data:
