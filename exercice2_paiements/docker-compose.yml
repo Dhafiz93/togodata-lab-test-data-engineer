@@ -1,17 +1,14 @@
 services:
   db:
     image: postgres:18
-
     env_file:
       - .env
-
     volumes:
       - postgres_data:/var/lib/postgresql
       - ./sql/01_schemas.sql:/docker-entrypoint-initdb.d/01_schemas.sql:ro
       - ./sql/02_tables.sql:/docker-entrypoint-initdb.d/02_tables.sql:ro
       - ./sql/03_views.sql:/docker-entrypoint-initdb.d/03_views.sql:ro
       - ./sql/05_indicateurs_alertes.sql:/docker-entrypoint-initdb.d/05_indicateurs_alertes.sql:ro
-
     healthcheck:
       test:
         - CMD-SHELL
@@ -19,54 +16,60 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-
     restart: unless-stopped
 
   app:
     build: .
-
     env_file:
       - .env
-
     depends_on:
       db:
         condition: service_healthy
-
     profiles:
       - tools
-
     command: ["python", "src/database.py"]
 
   simulator:
     build: .
-
     env_file:
       - .env
-
     depends_on:
       db:
         condition: service_healthy
-
     volumes:
       - ./data:/app/data:ro
-
     command: ["python", "src/simulator.py"]
 
   consumer:
     build: .
-
     env_file:
       - .env
-
     depends_on:
       db:
         condition: service_healthy
-
     volumes:
       - ./data:/app/data:ro
-
     command: ["python", "src/consumer.py"]
+    restart: unless-stopped
 
+  dashboard:
+    build: .
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles:
+      - interface
+    ports:
+      - "127.0.0.1:8502:8502"
+    command:
+      - streamlit
+      - run
+      - dashboard/app.py
+      - --server.address=0.0.0.0
+      - --server.port=8502
+      - --server.headless=true
     restart: unless-stopped
 
 volumes:
