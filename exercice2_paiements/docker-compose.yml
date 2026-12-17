@@ -35,5 +35,20 @@ services:
 
     command: ["python", "src/database.py"]
 
+  simulator:
+    build: .
+
+    env_file:
+      - .env
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    volumes:
+      - ./data:/app/data:ro
+
+    command: ["python", "src/simulator.py"]
+
 volumes:
   postgres_data:
