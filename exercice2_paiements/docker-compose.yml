@@ -50,5 +50,22 @@ services:
 
     command: ["python", "src/simulator.py"]
 
+  consumer:
+    build: .
+
+    env_file:
+      - .env
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    volumes:
+      - ./data:/app/data:ro
+
+    command: ["python", "src/consumer.py"]
+
+    restart: unless-stopped
+
 volumes:
   postgres_data:
