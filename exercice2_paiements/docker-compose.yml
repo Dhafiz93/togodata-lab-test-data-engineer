@@ -10,6 +10,7 @@ services:
       - ./sql/01_schemas.sql:/docker-entrypoint-initdb.d/01_schemas.sql:ro
       - ./sql/02_tables.sql:/docker-entrypoint-initdb.d/02_tables.sql:ro
       - ./sql/03_views.sql:/docker-entrypoint-initdb.d/03_views.sql:ro
+      - ./sql/05_indicateurs_alertes.sql:/docker-entrypoint-initdb.d/05_indicateurs_alertes.sql:ro
 
     healthcheck:
       test:
